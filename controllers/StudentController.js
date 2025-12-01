@@ -24,12 +24,26 @@ export const createStudent = async (req, res) => {
 
         }
     }
-        
+
+
+
+export const editStudents = async (req, res) =>{
+    const {srcode, name, course} = req.body
+    const {studentId} = req.params
+    try{
+        const updatedId = await StudentModel.updatestudentStatus(srcode, name, course, );
+        res.status(200).json({success: true, message: updatedId})
+    }catch(e){
+        console.log(e)
+        res.status(500).json({success:  false, message: "Internal Serve Error"})
+    }
+}
+
     export const deletestudent = async (req, res) => {
         const {studentId} = req.params;
 
         try {
-            const deletedId = await studentModel.deletestudent(studentId);
+            const deletedId = await StudentModel.deleteStudent(studentId);
             res.status(200).json({success: true, message: deletedId});
         }catch(e){
             console.log(e);

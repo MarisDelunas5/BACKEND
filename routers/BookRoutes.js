@@ -5,7 +5,7 @@ const bookRoutes = express.Router();
 
 bookRoutes.get('/all', BookControllers.fetchBooks);
 bookRoutes.post('/new', BookControllers.createBook) 
-bookRoutes.put('/edit/:bookId', BookControllers.deleteBook);
+bookRoutes.put('/edit/:bookId', BookControllers.editBook);
 bookRoutes.delete('/delete/:bookId', BookControllers.deleteBook);
 
 
