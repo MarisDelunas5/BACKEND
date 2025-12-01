@@ -2,6 +2,7 @@ import express from "express";
 import 'dotenv/config.js';
 import studentRoutes from "./routers/studentRoutes.js";
 import bookRoutes from "./routers/bookRoutes.js";
+import userRoutes from "./routers/UserRoutes.js";
 import cors from "cors";
 
 const app = express();
@@ -16,7 +17,7 @@ app.use((req, res, next) =>{
 
 app.use('/student', studentRoutes);
 app.use('/book', bookRoutes);
-
+app.use('/user', userRoutes);
 
 try{
 app.listen(process.env.PORT || 3000, () => {
